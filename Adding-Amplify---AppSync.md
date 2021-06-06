@@ -61,3 +61,21 @@ Pro tip:
 Try "amplify add api" to create a backend API and then "amplify publish" to deploy everything
 
 ```
+
+* Install the Amplify Node modules we’ll be using for Authentication
+```shell
+yarn install aws-amplify aws-amplify-react
+```
+
+* Copy the css for the amplify UI widgets into the proper resource for our app’s
+  css to be picked up
+    * Note: I was looking for a better way to do this that is more via
+      configuration. If anyone knows a better way please let me know
+
+``` shell
+cp node_modules/@aws-amplify/ui/dist/style.css resources/public/css/aws-amplify-ui-style.css
+```
+* Update `resources/public/index.html` to incorporate that css by adding the following line in the `<head>` section
+``` html
+<link href="css/aws-amplify-ui-style.css" rel="stylesheet" type="text/css">
+```
